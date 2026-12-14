@@ -6,10 +6,10 @@ data class CheckpointUpdatedEvent(
     val id: Long,
     val groupUser: Long,
     val sessionId: Long,
-    val presence: Int?,
+    val presence: Presence?,
     val stars: Int?,
     val comment: String?,
-    val impediment: String?
+    val impediment: String?,
 ) {
     companion object {
         fun fromMessage(msg: CheckpointUpdatedV1): CheckpointUpdatedEvent {
@@ -17,7 +17,7 @@ data class CheckpointUpdatedEvent(
                 msg.checkpointId,
                 msg.userId,
                 msg.sessionId,
-                msg.presence,
+                if (msg.presence != null) Presence.fromCode(msg.presence!!) else null,
                 msg.stars,
                 msg.comment,
                 msg.impediment
@@ -25,3 +25,4 @@ data class CheckpointUpdatedEvent(
         }
     }
 }
+
